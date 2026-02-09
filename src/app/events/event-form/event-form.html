@@ -1,0 +1,115 @@
+<div
+  class="container-fluid min-vh-100 py-5 d-flex align-items-center position-relative"
+  style="
+    background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30');
+    background-size: cover;
+    background-position: center;
+  "
+>
+  <!-- Overlay -->
+  <div
+    class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50 pe-none"
+  ></div>
+
+  <div class="container position-relative">
+
+    <!-- Form Card -->
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+
+        <div class="card shadow-lg border-0 rounded-4 bg-white bg-opacity-90">
+          <div class="card-body p-4 p-md-5">
+
+            <!-- Title INSIDE form -->
+            <div class="text-center mb-4">
+              <h2 class="fw-bold text-primary fs-1 mb-4">
+                {{ event?.id ? 'Edit Event' : 'Create New Event' }}
+              </h2>
+              <p class="text-muted fs-5 mb-5">
+                Fill in the details to manage your event
+              </p>
+            </div>
+
+            <!-- Event Name -->
+            <div class="mb-4">
+              <input
+                class="form-control form-control-lg"
+                placeholder="Enter event name"
+                [(ngModel)]="event.eventName"
+              />
+            </div>
+
+            <!-- Location -->
+            <div class="mb-4">
+              <input
+                class="form-control form-control-lg"
+                placeholder="Enter location"
+                [(ngModel)]="event.location"
+              />
+            </div>
+
+            <!-- Date -->
+            <div class="mb-4">
+              <input
+                type="date"
+                class="form-control form-control-lg"
+                [(ngModel)]="event.date"
+              />
+            </div>
+
+            <!-- Organizer -->
+            <div class="mb-4">
+              <input
+                class="form-control form-control-lg"
+                placeholder="Organizer name"
+                [(ngModel)]="event.organizer"
+              />
+            </div>
+
+            <!-- Status -->
+            <div class="mb-5">
+              <select
+                class="form-select form-select-lg"
+                [(ngModel)]="event.status"
+              >
+                <option value="Upcoming">Upcoming</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+
+            <!-- Actions -->
+            <div
+  class="d-flex mt-5 mb-3"
+  [class.justify-content-between]="event?.id"
+  [class.justify-content-center]="!event?.id"
+>
+  <!-- Cancel (only in edit) -->
+  <button
+    type="button"
+    class="btn btn-outline-secondary btn-lg"
+    routerLink="/events"
+    [hidden]="!event?.id"
+     (click)="cancel()"
+  >
+    Cancel
+  </button>
+
+  <!-- Save -->
+  <button
+    type="button"
+    class="btn btn-primary btn-lg px-5"
+    (click)="save()"
+  >
+    Save Event
+  </button>
+</div>
+
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

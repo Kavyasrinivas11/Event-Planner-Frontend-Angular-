@@ -1,0 +1,81 @@
+<div
+  class="container-fluid vh-100 d-flex align-items-center justify-content-center position-relative"
+  style="
+    background-image: url('https://img.freepik.com/premium-photo/red-carpet-rolled-out-movie-premiere-with-paparazzi-background-concept-movie-premiere-red-carpet-paparazzi-celebrity-style_918839-118932.jpg');
+    background-size: cover;
+    background-position: center;
+  "
+>
+  <!-- Dark Overlay -->
+  <div
+    class="position-absolute top-0 start-0 w-100 h-100 opacity-50"
+  ></div>
+
+  <div class="row w-100 justify-content-center position-relative">
+    <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+
+      <!-- Glass Card -->
+      <div
+        class="card shadow-lg border-0 rounded-4 bg-dark bg-opacity-75 backdrop-blur"
+      >
+        <div class="card-body p-4 p-md-5">
+
+          <!-- Title -->
+          <div class="text-center mb-4">
+            <h2 class="fw-bold fs-1 mb-3 text-primary">
+              Event Planner
+            </h2>
+            <p class="text-white fs-5 mb-5">
+              Login to manage your events
+            </p>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-5">
+            
+            <input
+              type="email"
+              class="form-control form-control-lg bg-white bg-opacity-75"
+              placeholder="Enter your email"
+              [(ngModel)]="email"
+            />
+          </div>
+
+          <!-- Password -->
+          <div class="mb-5">
+            
+            <input
+              type="password"
+              class="form-control form-control-lg bg-white bg-opacity-75"
+              placeholder="Enter your password"
+              [(ngModel)]="password"
+            />
+          </div>
+
+          <!-- Button -->
+          <div class="d-grid mb-5 mt-5">
+            <button
+              class="btn btn-primary btn-lg fw-semibold shadow-sm"
+              (click)="login()"
+            >
+              Login
+            </button>
+          </div>
+
+          <!-- Register -->
+          <div class="text-center mt-4">
+            <span class="text-white">Don’t have an account?</span>
+            <a
+              routerLink="/register"
+              class="text-primary fw-semibold ms-1 text-decoration-none"
+            >
+              Register
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
